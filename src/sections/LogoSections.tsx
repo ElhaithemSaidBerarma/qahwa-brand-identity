@@ -142,7 +142,7 @@ export function ClearSpaceSection() {
     >
       <div className="grid gap-8 md:grid-cols-12">
         <Reveal className="md:col-span-8">
-          <div className="grid place-items-center rounded-3xl bg-surface p-6 ring-1 ring-line md:p-12">
+          <div className="grid place-items-center rounded-3xl bg-[#FBF7F0] px-10 py-12 ring-1 ring-line md:p-14">
             <div className="relative w-full max-w-xl">
               <div className="absolute -inset-[9%] rounded-sm border border-dashed border-clay/70 bg-clay/[0.06]" aria-hidden />
               {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
@@ -179,7 +179,9 @@ export function ClearSpaceSection() {
                   <p className="font-semibold">{s.label}</p>
                   <p className="text-sm text-muted">{s.spec}</p>
                 </div>
-                <Logo variant={s.v} className="h-auto shrink-0" label="" style={{ width: s.w }} />
+                <span className="grid shrink-0 place-items-center rounded-xl bg-[#FBF7F0] p-3 ring-1 ring-line">
+                  <Logo variant={s.v} className="h-auto" label="" style={{ width: s.w }} />
+                </span>
               </li>
             ))}
           </ul>
@@ -205,7 +207,7 @@ export function MisuseSection() {
         {MISUSE.map((m, i) => (
           <Reveal as="li" key={m.label} delay={(i % 3) * 0.06}>
               <div
-                className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-surface ring-1 ring-line"
+                className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-[#FBF7F0] ring-1 ring-line"
                 style={m.bg ? { background: m.bg } : undefined}
               >
                 {m.extra === 'outline' ? (

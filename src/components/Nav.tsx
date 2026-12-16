@@ -63,7 +63,7 @@ export function Nav({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onToggl
         >
           <Logo variant="icon" colors={theme === 'dark' ? REVERSED_COLORS : DEFAULT_COLORS} className="h-9 w-9" label="" />
           <span className="hidden font-display text-lg font-semibold sm:inline">
-            Qahwa <em className="font-normal text-clay">&amp; Co.</em>
+            Qahwa <em className="font-normal text-cedar dark:text-clay">&amp; Co.</em>
           </span>
         </button>
         <ul className="no-scrollbar -mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1 lg:justify-center">

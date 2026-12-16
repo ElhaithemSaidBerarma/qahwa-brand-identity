@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ICON_PATHS, VIEWBOX, logoInner, DEFAULT_COLORS, type LogoColors, type LogoVariant } from './logoSvg'
 
 interface LogoProps {
@@ -37,11 +37,11 @@ export function AnimatedMark({ colors = DEFAULT_COLORS, className }: { colors?: 
   return (
     <svg viewBox="0 0 120 120" className={className} role="img" aria-label="Qahwa & Co. icon">
       <g fill="none" stroke={colors.ink} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round">
-        <motion.path d={p.arch} {...draw(0.1, 1.4)} />
-        <motion.path d={p.saucer} {...draw(1.1, 0.5)} />
-        <motion.path d={p.handle} {...draw(1.3, 0.5)} />
+        <m.path d={p.arch} {...draw(0.1, 1.4)} />
+        <m.path d={p.saucer} {...draw(1.1, 0.5)} />
+        <m.path d={p.handle} {...draw(1.3, 0.5)} />
       </g>
-      <motion.path
+      <m.path
         d={p.cup}
         fill={colors.ink}
         initial={{ opacity: 0, y: 6 }}
@@ -49,10 +49,10 @@ export function AnimatedMark({ colors = DEFAULT_COLORS, className }: { colors?: 
         transition={{ delay: 1.1, duration: 0.6 }}
       />
       <g fill="none" stroke={colors.accent} strokeWidth={4} strokeLinecap="round">
-        <motion.path d={p.steamLeft} {...draw(1.7, 0.8)} />
-        <motion.path d={p.steamRight} {...draw(1.9, 0.8)} />
+        <m.path d={p.steamLeft} {...draw(1.7, 0.8)} />
+        <m.path d={p.steamRight} {...draw(1.9, 0.8)} />
       </g>
-      <motion.path
+      <m.path
         d={p.star}
         fill={colors.accent}
         style={{ transformOrigin: '60px 47px' }}

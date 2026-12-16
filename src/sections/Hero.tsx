@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { AnimatedMark } from '../brand/Logo'
 import { REVERSED_COLORS } from '../brand/logoSvg'
 import { ZelligePattern } from '../brand/Pattern'
@@ -13,15 +13,15 @@ export function Hero() {
     <header className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
       <div className="mx-auto grid max-w-6xl items-end gap-12 px-5 md:grid-cols-12 md:px-8">
         <div className="md:col-span-7">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
             className="text-xs font-bold uppercase tracking-[0.22em] text-muted"
           >
             Brand guidelines · v1.0 · December 2026
-          </motion.p>
-          <motion.h1
+          </m.p>
+          <m.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 0.1 }}
@@ -30,8 +30,8 @@ export function Hero() {
             Qahwa
             <br />
             <em className="font-normal text-clay">&amp; Co.</em>
-          </motion.h1>
-          <motion.p
+          </m.h1>
+          <m.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.3 }}
@@ -39,8 +39,8 @@ export function Hero() {
           >
             A specialty café behind a horseshoe arch in Alger Centre. This is how it looks, sounds and pours — everything a
             designer, barista or printer needs to keep the brand consistent.
-          </motion.p>
-          <motion.div
+          </m.p>
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.6 }}
@@ -50,10 +50,10 @@ export function Hero() {
             <Button variant="outline" onClick={() => scrollToId('downloads')}>
               Download assets
             </Button>
-          </motion.div>
+          </m.div>
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, ease, delay: 0.15 }}
@@ -66,7 +66,7 @@ export function Hero() {
           <p className="absolute inset-x-0 bottom-8 text-center font-arabic text-2xl text-clay" lang="ar" dir="rtl">
             {BRAND.tagline.ar}
           </p>
-        </motion.div>
+        </m.div>
       </div>
 
       <Reveal className="mx-auto mt-16 max-w-6xl px-5 md:px-8">

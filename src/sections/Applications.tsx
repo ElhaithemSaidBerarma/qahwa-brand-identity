@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ICONS, Icon, iconSvgString } from '../brand/icons'
 import { Logo } from '../brand/Logo'
 import { REVERSED_COLORS, logoInner, VIEWBOX } from '../brand/logoSvg'
@@ -24,7 +24,7 @@ export function IconsSection() {
               type="button"
               onClick={async () => toast((await copyText(iconSvgString(ic))) ? `Copied “${ic.label}” SVG` : 'Copy failed')}
               className="group flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-2xl bg-surface ring-1 ring-line transition-colors hover:bg-espresso hover:text-cream"
-              aria-label={`Copy ${ic.label} icon SVG`}
+              aria-label={`${ic.label} — copy SVG`}
             >
               <Icon icon={ic} className="h-9 w-9 transition-transform duration-300 group-hover:scale-110" />
               <span className="text-xs font-semibold text-muted group-hover:text-cream/80">{ic.label}</span>
@@ -107,7 +107,7 @@ export function StationerySection() {
               aria-pressed={flipped}
               className="w-full max-w-md rounded-xl [perspective:1400px]"
             >
-              <motion.div
+              <m.div
                 animate={{ rotateY: flipped ? 180 : 0 }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="relative aspect-[85/55] w-full [transform-style:preserve-3d]"
@@ -118,7 +118,7 @@ export function StationerySection() {
                 <div className="absolute inset-0 shadow-[0_30px_60px_-20px_rgba(43,27,20,.55)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
                   <CardFace side="back" />
                 </div>
-              </motion.div>
+              </m.div>
             </button>
             <p className="mt-6 text-sm font-semibold text-espresso/70 dark:text-cream/70">Click or press Enter to flip</p>
           </div>
@@ -255,17 +255,17 @@ export function PackagingSection() {
         <Reveal>
           <figure className="relative grid h-[420px] place-items-center overflow-hidden rounded-3xl bg-clay/90 p-10 md:h-[520px]">
             <ZelligePattern stroke={COLORS.espresso} opacity={0.08} className="absolute inset-0" />
-            <motion.div className="relative h-full" whileHover={{ rotate: -3, y: -6 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }}>
+            <m.div className="relative h-full" whileHover={{ rotate: -3, y: -6 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }}>
               <CupMockup />
-            </motion.div>
+            </m.div>
             <figcaption className="absolute bottom-5 left-6 text-sm font-semibold text-espresso">12 oz take-away cup</figcaption>
           </figure>
         </Reveal>
         <Reveal delay={0.08}>
           <figure className="relative grid h-[420px] place-items-center overflow-hidden rounded-3xl bg-sand p-10 md:h-[520px] dark:bg-[#2a1d16]">
-            <motion.div className="relative h-full" whileHover={{ rotate: 3, y: -6 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }}>
+            <m.div className="relative h-full" whileHover={{ rotate: 3, y: -6 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }}>
               <BagMockup />
-            </motion.div>
+            </m.div>
             <figcaption className="absolute bottom-5 left-6 text-sm font-semibold text-espresso dark:text-cream">250 g retail bag</figcaption>
           </figure>
         </Reveal>

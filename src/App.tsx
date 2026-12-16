@@ -1,4 +1,4 @@
-import { MotionConfig } from 'framer-motion'
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Nav } from './components/Nav'
 import { ToastProvider, useTheme } from './components/ui'
@@ -37,6 +37,7 @@ function Guidelines() {
 
 export default function App() {
   return (
+    <LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion="user">
       <ToastProvider>
         <Routes>
@@ -45,5 +46,6 @@ export default function App() {
         </Routes>
       </ToastProvider>
     </MotionConfig>
+    </LazyMotion>
   )
 }

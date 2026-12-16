@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { loadJSON, saveJSON } from '../storage'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -15,7 +15,7 @@ export function Reveal({
   className?: string
   as?: 'div' | 'li'
 }) {
-  const M = as === 'li' ? motion.li : motion.div
+  const M = as === 'li' ? m.li : m.div
   return (
     <M
       className={className}
@@ -49,7 +49,7 @@ export function Section({
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="mb-12 grid gap-4 md:mb-16 md:grid-cols-12 md:gap-8">
           <p className="pt-3 text-xs font-bold uppercase tracking-[0.2em] text-muted md:col-span-3">
-            <span className="text-clay">{index}</span> — {eyebrow}
+            <span className="text-cedar dark:text-clay">{index}</span> — {eyebrow}
           </p>
           <div className="md:col-span-9">
             <h2 id={`${id}-title`} className="font-display text-4xl leading-[1.02] font-semibold tracking-tight text-balance md:text-6xl">
@@ -82,7 +82,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
         <AnimatePresence>
           {msg && (
-            <motion.div
+            <m.div
               key={msg}
               initial={{ opacity: 0, y: 12, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -90,7 +90,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               className="rounded-full bg-espresso px-5 py-2.5 text-sm font-semibold text-cream shadow-xl ring-1 ring-cream/10"
             >
               {msg}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

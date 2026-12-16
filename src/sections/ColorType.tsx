@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { COLORS, FONTS, PALETTE, TYPE_SCALE } from '../brand/tokens'
 import { contrast, fmtCmyk, fmtRgb } from '../lib/color'
 import { Reveal, Section, copyText, useToast } from '../components/ui'
@@ -12,7 +12,7 @@ function CopyChip({ value, label }: { value: string; label: string }) {
       type="button"
       onClick={async () => toast((await copyText(value)) ? `Copied ${value}` : 'Copy failed — select and copy manually')}
       className="group flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-ink/5"
-      aria-label={`Copy ${label} ${value}`}
+      title={`Copy ${label}`}
     >
       <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted">{label}</span>
       <span className="font-mono text-[13px] tabular-nums">{value}</span>
@@ -50,7 +50,7 @@ export function ColorSection() {
                   onClick={async () => toast((await copyText(hex)) ? `Copied ${hex}` : 'Copy failed')}
                   className="group relative flex h-40 w-full flex-col justify-between p-5 text-left md:h-48"
                   style={{ background: hex, color: s.onColor }}
-                  aria-label={`Copy ${s.name} ${hex}`}
+                  title={`Copy ${hex}`}
                 >
                   <span className="text-xs font-bold uppercase tracking-[0.16em] opacity-80">{s.usage}% of surface</span>
                   <span>
@@ -76,7 +76,7 @@ export function ColorSection() {
         <h3 className="font-display text-2xl font-semibold">Proportion</h3>
         <div className="mt-5 flex h-14 overflow-hidden rounded-2xl ring-1 ring-line" role="img" aria-label="Colour proportions bar">
           {PALETTE.map((s) => (
-            <motion.div
+            <m.div
               key={s.token}
               initial={{ flexGrow: 0 }}
               whileInView={{ flexGrow: s.usage }}
